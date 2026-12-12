@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORACLE OF OMAHA — Die Zeitlosen Maximen des Warren E. Buffett</title>
+  <style>
+    :root {
+      --bg-obsidian: #090a0f;
+      --bg-marble: #11131c;
+      --bg-card: #161925;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #997a15;
+      --text-ivory: #f4f1ea;
+      --text-muted: #9fa4b5;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --glow-gold: rgba(212, 175, 55, 0.18);
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(153, 122, 21, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #090a0f 0%, #0e1018 50%, #07080c 100%);
+      color: var(--text-ivory);
+      font-family: var(--font-serif);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Pathetischer goldener Rahmen um die gesamte Seite */
+    .temple-frame {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      position: relative;
+    }
+
+    /* Hero / Monumental-Kopfbereich */
+    header.hero {
+      text-align: center;
+      padding: 4rem 1.5rem 3.5rem;
+      border-bottom: 1px solid var(--border-gold);
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    header.hero::before {
+      content: "❖  ANNO MCMXXX  —  OMAHA, NEBRASKA  ❖";
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-primary);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    h1.monument-title {
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      margin-bottom: 1rem;
+    }
+
+    p.hero-subtitle {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem auto;
+      color: var(--gold-primary);
+      font-size: 1.2rem;
+    }
+
+    .ornament-divider span.line {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    /* Steuerungs- & Filter-Altar */
+    .control-altar {
+      background: linear-gradient(180deg, rgba(22, 25, 37, 0.9), rgba(14, 16, 24, 0.95));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(243, 229, 171, 0.12);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .search-and-lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(9, 10, 15, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--text-ivory);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      padding: 0.75rem 1rem 0.75rem 2.6rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 18px var(--glow-gold);
+    }
+
+    .search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
+      font-size: 1.2rem;
+    }
+
+    .lang-toggle-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-solemn {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-solemn:hover,
+    .btn-solemn.active {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #090a0f;
+      font-weight: 700;
+      border-color: var(--gold-light);
+      box-shadow: 0 0 20px var(--glow-gold);
+    }
+
+    .tag-section-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tag-pill {
+      background: rgba(9, 10, 15, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      padding: 0.42rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tag-pill:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .tag-pill.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      box-shadow: 0 0 14px var(--glow-gold);
+    }
+
+    .tag-count {
+      font-size: 0.7rem;
+      opacity: 0.75;
+      color: var(--gold-primary);
+    }
+
+    .status-bar {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Zitate-Galerie */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+
+    @media (max-width: 480px) {
+      .quotes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    article.quote-monolith {
+      background: linear-gradient(165deg, var(--bg-card) 0%, #0e1018 100%);
+      border: 1px solid var(--border-gold);
+      padding: 2.3rem 2rem 1.8rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    article.quote-monolith:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 25px var(--glow-gold);
+    }
+
+    /* Eck-Ornamente */
+    article.quote-monolith::before {
+      content: "“";
+      position: absolute;
+      top: 0.4rem;
+      left: 1.2rem;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: rgba(212, 175, 55, 0.16);
+      font-family: var(--font-serif);
+      pointer-events: none;
+    }
+
+    .quote-roman-numeral {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quote-body {
+      margin-bottom: 1.8rem;
+    }
+
+    .quote-de {
+      font-size: 1.26rem;
+      color: var(--text-ivory);
+      font-weight: 400;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .quote-en {
+      font-size: 1.02rem;
+      font-style: italic;
+      color: var(--gold-light);
+      opacity: 0.88;
+      padding-left: 0.95rem;
+      border-left: 2px solid var(--gold-dark);
+      line-height: 1.55;
+    }
+
+    /* Sprach-Filter-Modi */
+    body.mode-de .quote-en { display: none; }
+    body.mode-en .quote-de { display: none; }
+    body.mode-en .quote-en {
+      font-size: 1.24rem;
+      font-style: normal;
+      border-left: none;
+      padding-left: 0;
+      color: var(--text-ivory);
+    }
+
+    .quote-meta {
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      padding-top: 1.1rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .meta-row {
+      margin-bottom: 0.45rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .meta-label {
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      flex-shrink: 0;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.6rem;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.06);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .card-tag:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      border: 1px dashed var(--border-gold);
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+
+    /* Warnbanner falls über file:// geöffnet */
+    .protocol-notice {
+      display: none;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    footer.temple-footer {
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer.temple-footer p.motto {
+      color: var(--gold-primary);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="mode-both">
+  <div class="temple-frame">
+    <div id="protocolNotice" class="protocol-notice">
+      Hinweis: Sie betrachten diese Datei lokal ohne Webserver (<code>file://</code>). Es wird automatisch der eingebettete Sicherungsbestand geladen. Auf jedem Standard-Webserver (HTTP/HTTPS) wird direkt die externe <code>warren_buffett_zitate.json</code> eingelesen.
+    </div>
+
+    <header class="hero">
+      <h1 class="monument-title">Das Orakel von Omaha</h1>
+      <p class="hero-subtitle">
+        „Eine feierliche Sammlung der unvergänglichen Leitsätze, Investitionsprinzipien und Lebensweisheiten des Warren Edward Buffett.“
+      </p>
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span>❖</span>
+        <span class="line"></span>
+      </div>
+    </header>
+
+    <section class="control-altar" aria-label="Filter und Suche">
+      <div class="search-and-lang-bar">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="In Zitaten, Quellen oder Jahreszahlen suchen …"
+            aria-label="Zitate durchsuchen"
+          />
+        </div>
+
+        <div class="lang-toggle-group" role="group" aria-label="Sprachauswahl">
+          <button type="button" class="btn-solemn active" data-lang="both">Zweisprachig</button>
+          <button type="button" class="btn-solemn" data-lang="de">Nur Deutsch</button>
+          <button type="button" class="btn-solemn" data-lang="en">Nur Original (EN)</button>
+        </div>
+      </div>
+
+      <div class="tag-section-label">
+        <span>Kategorien &amp; Themen-Tags auswählen (Mehrfachauswahl möglich)</span>
+        <button type="button" id="resetFiltersBtn" class="btn-solemn" style="padding: 0.35rem 0.8rem; font-size: 0.7rem;">
+          Alle Filter zurücksetzen
+        </button>
+      </div>
+
+      <div id="tagCloud" class="tag-cloud" role="group" aria-label="Kategorie-Tags"></div>
+
+      <div class="status-bar">
+        <span id="counterDisplay">Lade Chronik der Weisheiten …</span>
+        <span id="activeFilterSummary">Angezeigt: Gesamtwerk</span>
+      </div>
+    </section>
+
+    <main id="quotesGrid" class="quotes-grid" aria-live="polite"></main>
+
+    <footer class="temple-footer">
+      <p class="motto">„Someone's sitting in the shade today because someone planted a tree a long time ago.“</p>
+    </footer>
+  </div>
+
+  <!-- Eingebettetes Fallback-JSON, falls die HTML-Datei ohne HTTP-Server direkt per Doppelklick (file://) geöffnet wird -->
+  <script id="fallback-json" type="application/json">
+{
+  "author": "Warren Buffett",
+  "total_quotes": 36,
+  "quotes": [
+    {
+      "id": 1,
+      "quote_en": "Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1.",
+      "quote_de": "Regel Nr. 1: Verliere niemals Geld. Regel Nr. 2: Vergiss niemals Regel Nr. 1.",
+      "source": "Berkshire Hathaway Hauptversammlung / diverse Interviews (u. a. Superinvestors of Graham-and-Doddsville-Kontext)",
+      "date": "ca. 1980er-Jahre",
+      "categories": [
+        "Investieren",
+        "Risikomanagement",
+        "Kapitalerhalt"
+      ]
+    },
+    {
+      "id": 2,
+      "quote_en": "We simply attempt to be fearful when others are greedy and to be greedy only when others are fearful.",
+      "quote_de": "Wir versuchen einfach, ängstlich zu sein, wenn andere gierig sind, und nur dann gierig zu sein, wenn andere ängstlich sind.",
+      "source": "Berkshire Hathaway Shareholder Letter (1986)",
+      "date": "1987-02",
+      "categories": [
+        "Investieren",
+        "Marktpsychologie",
+        "Antizyklisches Handeln"
+      ]
+    },
+    {
+      "id": 3,
+      "quote_en": "The stock market is designed to transfer money from the Active to the Patient.",
+      "quote_de": "Der Aktienmarkt ist darauf ausgelegt, Geld von den Aktiven zu den Geduldigen zu transferieren.",
+      "source": "Berkshire Hathaway Hauptversammlung / Interviews (sinngemäß auch Shareholder Letter 1991)",
+      "date": "1990er-Jahre",
+      "categories": [
+        "Investieren",
+        "Geduld",
+        "Börse"
+      ]
+    },
+    {
+      "id": 4,
+      "quote_en": "Price is what you pay. Value is what you get.",
+      "quote_de": "Preis ist das, was du zahlst. Wert ist das, was du bekommst.",
+      "source": "Berkshire Hathaway Shareholder Letter (2008)",
+      "date": "2009-02-28",
+      "categories": [
+        "Investieren",
+        "Value Investing",
+        "Unternehmensbewertung"
+      ]
+    },
+    {
+      "id": 5,
+      "quote_en": "Our favorite holding period is forever.",
+      "quote_de": "Unsere bevorzugte Haltedauer ist für immer.",
+      "source": "Berkshire Hathaway Shareholder Letter (1988)",
+      "date": "1989-02-28",
+      "categories": [
+        "Investieren",
+        "Geduld",
+        "Langfristigkeit"
+      ]
+    },
+    {
+      "id": 6,
+      "quote_en": "Only when the tide goes out do you discover who's been swimming naked.",
+      "quote_de": "Erst wenn die Ebbe einsetzt, sieht man, wer nackt geschwommen ist.",
+      "source": "Berkshire Hathaway Shareholder Letter (2001) (sinngemäß bereits im Letter von 1992)",
+      "date": "2002-02-28",
+      "categories": [
+        "Investieren",
+        "Risikomanagement",
+        "Krisen"
+      ]
+    },
+    {
+      "id": 7,
+      "quote_en": "It takes 20 years to build a reputation and five minutes to ruin it. If you think about that, you'll do things differently.",
+      "quote_de": "Es dauert 20 Jahre, einen Ruf aufzubauen, und fünf Minuten, ihn zu ruinieren. Wenn man darüber nachdenkt, wird man die Dinge anders angehen.",
+      "source": "Aussage vor dem US-Kongress / gegenüber Mitarbeitern von Salomon Brothers",
+      "date": "1991",
+      "categories": [
+        "Integrität",
+        "Reputation",
+        "Wirtschaft & Management"
+      ]
+    },
+    {
+      "id": 8,
+      "quote_en": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+      "quote_de": "Es ist weitaus besser, ein wunderbares Unternehmen zu einem fairen Preis zu kaufen, als ein faires Unternehmen zu einem wunderbaren Preis.",
+      "source": "Berkshire Hathaway Shareholder Letter (1989)",
+      "date": "1990-03-02",
+      "categories": [
+        "Investieren",
+        "Value Investing",
+        "Qualität"
+      ]
+    },
+    {
+      "id": 9,
+      "quote_en": "Risk comes from not knowing what you're doing.",
+      "quote_de": "Risiko entsteht dadurch, dass man nicht weiß, was man tut.",
+      "source": "Berkshire Hathaway Shareholder Letter (1996) / Hauptversammlung 1996",
+      "date": "1996",
+      "categories": [
+        "Investieren",
+        "Risikomanagement",
+        "Kompetenzkreis"
+      ]
+    },
+    {
+      "id": 10,
+      "quote_en": "Diversification is protection against ignorance. It makes little sense if you know what you are doing.",
+      "quote_de": "Diversifikation ist ein Schutz vor Unwissenheit. Sie ergibt wenig Sinn, wenn man weiß, was man tut.",
+      "source": "Berkshire Hathaway Hauptversammlung (1996) sowie Interviews",
+      "date": "1996",
+      "categories": [
+        "Investieren",
+        "Portfolio-Strategie",
+        "Kompetenzkreis"
+      ]
+    },
+    {
+      "id": 11,
+      "quote_en": "Someone's sitting in the shade today because someone planted a tree a long time ago.",
+      "quote_de": "Jemand sitzt heute im Schatten, weil jemand anderes vor langer Zeit einen Baum gepflanzt hat.",
+      "source": "Berkshire Hathaway Shareholder Letter (1991) / Ansprache an der University of North Carolina",
+      "date": "1992-02-28",
+      "categories": [
+        "Geduld",
+        "Langfristigkeit",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 12,
+      "quote_en": "By periodically investing in an index fund, for example, the know-nothing investor can actually out-perform most investment professionals.",
+      "quote_de": "Durch regelmäßiges Investieren in einen Indexfonds kann der völlig ahnungslose Anleger tatsächlich die meisten Investmentprofis übertreffen.",
+      "source": "Berkshire Hathaway Shareholder Letter (1993)",
+      "date": "1994-03-01",
+      "categories": [
+        "Investieren",
+        "Indexfonds",
+        "Passives Investieren"
+      ]
+    },
+    {
+      "id": 13,
+      "quote_en": "In the short run, the market is a voting machine, but in the long run, it is a weighing machine.",
+      "quote_de": "Kurzfristig ist der Markt eine Wahlmaschine, aber langfristig ist er eine Waage.",
+      "source": "Berkshire Hathaway Shareholder Letter (1987) & (1993) (nach Benjamin Graham)",
+      "date": "1987 / 1993",
+      "categories": [
+        "Investieren",
+        "Börse",
+        "Langfristigkeit"
+      ]
+    },
+    {
+      "id": 14,
+      "quote_en": "In business, I look for economic castles protected by unbreachable 'moats'.",
+      "quote_de": "In der Geschäftswelt suche ich nach wirtschaftlichen Burgen, die durch unüberwindbare ‚Burggräben‘ geschützt sind.",
+      "source": "Berkshire Hathaway Shareholder Letter (1995)",
+      "date": "1996-03-01",
+      "categories": [
+        "Investieren",
+        "Wettbewerbsvorteil",
+        "Wirtschaft & Management"
+      ]
+    },
+    {
+      "id": 15,
+      "quote_en": "Opportunities come infrequently. When it rains gold, put out the bucket, not the thimble.",
+      "quote_de": "Chancen bieten sich selten. Wenn es Gold regnet, stell den Eimer raus, nicht den Fingerhut.",
+      "source": "Berkshire Hathaway Shareholder Letter (2009)",
+      "date": "2010-02-26",
+      "categories": [
+        "Investieren",
+        "Chancen",
+        "Entschlossenheit"
+      ]
+    },
+    {
+      "id": 16,
+      "quote_en": "The best investment you can make is in yourself.",
+      "quote_de": "Die beste Investition, die du tätigen kannst, ist die in dich selbst.",
+      "source": "Diverse Interviews, u. a. Forbes (2009) und CNBC (2017)",
+      "date": "2009 / 2017",
+      "categories": [
+        "Persönlichkeitsentwicklung",
+        "Bildung",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 17,
+      "quote_en": "When a management with a reputation for brilliance tackles a business with a reputation for bad economics, it is the reputation of the business that remains intact.",
+      "quote_de": "Wenn ein Management mit dem Ruf der Brillanz ein Unternehmen mit dem Ruf schlechter Wirtschaftlichkeit übernimmt, bleibt der Ruf des Unternehmens intakt.",
+      "source": "Berkshire Hathaway Shareholder Letter (1989) (sinngemäß bereits 1980)",
+      "date": "1990-03-02",
+      "categories": [
+        "Wirtschaft & Management",
+        "Unternehmensqualität",
+        "Investieren"
+      ]
+    },
+    {
+      "id": 18,
+      "quote_en": "In our view, however, derivatives are financial weapons of mass destruction, carrying dangers that, while now latent, are potentially lethal.",
+      "quote_de": "Unserer Ansicht nach sind Derivate jedoch finanzielle Massenvernichtungswaffen, die Gefahren bergen, die zwar derzeit noch latent, aber potenziell tödlich sind.",
+      "source": "Berkshire Hathaway Shareholder Letter (2002)",
+      "date": "2003-02-21",
+      "categories": [
+        "Investieren",
+        "Risikomanagement",
+        "Finanzmarkt"
+      ]
+    },
+    {
+      "id": 19,
+      "quote_en": "The difference between successful people and really successful people is that really successful people say no to almost everything.",
+      "quote_de": "Der Unterschied zwischen erfolgreichen Menschen und wirklich erfolgreichen Menschen besteht darin, dass wirklich erfolgreiche Menschen zu fast allem Nein sagen.",
+      "source": "Vortrag am Georgia Institute of Technology (2003) / Berkshire Hathaway Hauptversammlung (2007)",
+      "date": "2003 / 2007",
+      "categories": [
+        "Erfolg",
+        "Fokus",
+        "Zeitmanagement"
+      ]
+    },
+    {
+      "id": 20,
+      "quote_en": "Should you find yourself in a chronically leaking boat, energy devoted to changing vessels is likely to be more productive than energy devoted to patching leaks.",
+      "quote_de": "Sollten Sie sich in einem chronisch leckenden Boot befinden, ist die Energie, die Sie für den Wechsel des Schiffes aufwenden, wahrscheinlich produktiver als die Energie, die Sie für das Flicken der Lecks aufwenden.",
+      "source": "Berkshire Hathaway Shareholder Letter (1985)",
+      "date": "1986-03-04",
+      "categories": [
+        "Wirtschaft & Management",
+        "Entscheidungsfindung",
+        "Investieren"
+      ]
+    },
+    {
+      "id": 21,
+      "quote_en": "The market is there to serve you, not to instruct you.",
+      "quote_de": "Der Markt ist dazu da, dir zu dienen, nicht um dir Anweisungen zu geben.",
+      "source": "Berkshire Hathaway Shareholder Letter (1987) (Mr.-Market-Parabel)",
+      "date": "1988-02-29",
+      "categories": [
+        "Investieren",
+        "Marktpsychologie",
+        "Börse"
+      ]
+    },
+    {
+      "id": 22,
+      "quote_en": "Read 500 pages like this every day. That's how knowledge works. It builds up, like compound interest.",
+      "quote_de": "Lesen Sie jeden Tag 500 Seiten wie diese. So funktioniert Wissen. Es baut sich auf wie der Zinseszins.",
+      "source": "Ansprache vor Studenten der Columbia Business School",
+      "date": "2000",
+      "categories": [
+        "Bildung",
+        "Wissen",
+        "Persönlichkeitsentwicklung"
+      ]
+    },
+    {
+      "id": 23,
+      "quote_en": "The best protection against inflation is your own earning power.",
+      "quote_de": "Der beste Schutz vor Inflation ist die eigene Ertragskraft (bzw. berufliche Leistungsfähigkeit).",
+      "source": "Berkshire Hathaway Hauptversammlung in Omaha",
+      "date": "2022-04-30",
+      "categories": [
+        "Finanzen",
+        "Inflation",
+        "Persönlichkeitsentwicklung"
+      ]
+    },
+    {
+      "id": 24,
+      "quote_en": "The most important quality for an investor is temperament, not intellect.",
+      "quote_de": "Die wichtigste Eigenschaft für einen Investor ist das Temperament, nicht der Intellekt.",
+      "source": "Interview mit BusinessWeek / Shareholder Letters der 1990er-Jahre",
+      "date": "1999-07-05",
+      "categories": [
+        "Investieren",
+        "Marktpsychologie",
+        "Disziplin"
+      ]
+    },
+    {
+      "id": 25,
+      "quote_en": "It's better to hang out with people better than you. Pick out associates whose behavior is better than yours and you'll drift in that direction.",
+      "quote_de": "Es ist besser, sich mit Menschen zu umgeben, die besser sind als man selbst. Such dir Wegbegleiter aus, deren Verhalten besser ist als deines, und du wirst dich in diese Richtung entwickeln.",
+      "source": "Berkshire Hathaway Hauptversammlung (2004) / Rede an der University of Washington (1998)",
+      "date": "1998 / 2004",
+      "categories": [
+        "Beziehungen",
+        "Persönlichkeitsentwicklung",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 26,
+      "quote_en": "Marry the right person. I'm serious about that. It will make more difference in your life. It will change your aspirations, all kinds of things.",
+      "quote_de": "Heirate die richtige Person. Das meine ich ernst. Es wird den größten Unterschied in deinem Leben ausmachen. Es wird deine Ziele verändern und alle möglichen anderen Dinge.",
+      "source": "Berkshire Hathaway Hauptversammlung (Mai 2009) / Gespräch mit Bill Gates an der Columbia University",
+      "date": "2009-05 / 2017-01-27",
+      "categories": [
+        "Beziehungen",
+        "Partnerschaft",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 27,
+      "quote_en": "The biggest decision of your life is going to be who you marry. You can make all kinds of mistakes in investing and still do fine, if you marry the right person.",
+      "quote_de": "Die größte Entscheidung deines Lebens wird sein, wen du heiratest. Du kannst beim Investieren alle möglichen Fehler machen und trotzdem gut dastehen, wenn du die richtige Person heiratest.",
+      "source": "Berkshire Hathaway Hauptversammlung in Omaha (u. a. Mai 2015 / Mai 2018) / HBO-Dokumentation Becoming Warren Buffett",
+      "date": "2015 / 2017",
+      "categories": [
+        "Beziehungen",
+        "Partnerschaft",
+        "Lebensweisheit",
+        "Investieren"
+      ]
+    },
+    {
+      "id": 28,
+      "quote_en": "Basically, when you get to my age, you'll really measure your success in life by how many of the people you want to have love you actually do love you.",
+      "quote_de": "Im Grunde misst man seinen Erfolg im Leben, wenn man mein Alter erreicht hat, daran, wie viele der Menschen, von denen man geliebt werden möchte, einen tatsächlich lieben.",
+      "source": "Vortrag vor Studenten der Georgia Tech (2003) / University of Georgia (2001) / Biografie The Snowball",
+      "date": "2001 / 2003",
+      "categories": [
+        "Erfolg",
+        "Beziehungen",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 29,
+      "quote_en": "If you buy things you do not need, soon you will have to sell things you need.",
+      "quote_de": "Wenn du Dinge kaufst, die du nicht brauchst, wirst du bald Dinge verkaufen müssen, die du brauchst.",
+      "source": "Frühe Interviews und Gespräche über Sparsamkeit in Omaha",
+      "date": "ca. 1960er/1970er-Jahre",
+      "categories": [
+        "Finanzen",
+        "Sparsamkeit",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 30,
+      "quote_en": "It's good to learn from your mistakes. It's better to learn from other people's mistakes.",
+      "quote_de": "Es ist gut, aus seinen eigenen Fehlern zu lernen. Es ist besser, aus den Fehlern anderer Menschen zu lernen.",
+      "source": "Berkshire Hathaway Hauptversammlung in Omaha (u. a. 2002 / 2013)",
+      "date": "2002 / 2013",
+      "categories": [
+        "Lernen",
+        "Fehlerkultur",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 31,
+      "quote_en": "The big question about how people behave is whether they've got an Inner Scorecard or an Outer Scorecard. It helps if you can be satisfied with an Inner Scorecard.",
+      "quote_de": "Die große Frage beim Verhalten von Menschen ist, ob sie eine innere oder eine äußere Punktekarte haben. Es hilft sehr, wenn man mit einer inneren Punktekarte zufrieden sein kann.",
+      "source": "Biografie The Snowball: Warren Buffett and the Business of Life (2008) / Q&A-Runden mit Studenten in Omaha",
+      "date": "2005 / 2008",
+      "categories": [
+        "Integrität",
+        "Charakter",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 32,
+      "quote_en": "I want employees to ask themselves whether they are willing to have any contemplated act appear the next day on the front page of their local paper, to be read by their spouses, children, and friends.",
+      "quote_de": "Ich möchte, dass sich Mitarbeiter fragen, ob sie bereit wären, dass jede geplante Handlung am nächsten Tag auf der Titelseite ihrer Lokalzeitung erscheint – gelesen von ihren Ehepartnern, Kindern und Freunden.",
+      "source": "Berkshire Hathaway Shareholder Letter (2010)",
+      "date": "2011-02-26",
+      "categories": [
+        "Integrität",
+        "Ethik",
+        "Wirtschaft & Management"
+      ]
+    },
+    {
+      "id": 33,
+      "quote_en": "If you're in the luckiest one percent of humanity, you owe it to the rest of humanity to think about the other 99 percent.",
+      "quote_de": "Wenn man zu dem glücklichsten einen Prozent der Menschheit gehört, ist man es dem Rest der Menschheit schuldig, an die anderen 99 Prozent zu denken.",
+      "source": "Offener Brief zur Gründung von The Giving Pledge (mit Bill und Melinda Gates)",
+      "date": "2010-06",
+      "categories": [
+        "Philanthropie",
+        "Verantwortung",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": 34,
+      "quote_en": "You only get one mind and one body. And it's got to last a lifetime. Now, it's very easy to let them ride for many years. But if you don't take care of that mind and that body, they'll be a wreck forty years later.",
+      "quote_de": "Man bekommt nur einen Geist und einen Körper. Und die müssen ein Leben lang halten. Es ist sehr leicht, sie viele Jahre lang einfach laufen zu lassen. Aber wenn man sich nicht um diesen Geist und diesen Körper kümmert, sind sie vierzig Jahre später ein Wrack.",
+      "source": "Ansprache vor Studenten an der University of Florida",
+      "date": "1998-10-15",
+      "categories": [
+        "Gesundheit",
+        "Persönlichkeitsentwicklung",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 35,
+      "quote_en": "I've been very lucky. I won the ovarian lottery. I was born in the right place at the right time.",
+      "quote_de": "Ich hatte großes Glück. Ich habe in der Eierstock-Lotterie gewonnen. Ich wurde zur richtigen Zeit am richtigen Ort geboren.",
+      "source": "Diverse Interviews, u. a. CNBC und Wired",
+      "date": "ab den 1990er-Jahren",
+      "categories": [
+        "Dankbarkeit",
+        "Bescheidenheit",
+        "Lebensweisheit"
+      ]
+    },
+    {
+      "id": 36,
+      "quote_en": "Life is like a snowball. The important thing is finding wet snow and a really long hill.",
+      "quote_de": "Das Leben ist wie ein Schneeball. Das Wichtigste ist, nassen Schnee und einen wirklich langen Hügel zu finden.",
+      "source": "Biografie The Snowball (2008) / Ansprache vor Studenten in Omaha (2004)",
+      "date": "2004 / 2008",
+      "categories": [
+        "Erfolg",
+        "Geduld",
+        "Lebensweisheit"
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      let allQuotes = [];
+      const selectedTags = new Set();
+      let searchQuery = "";
+
+      const quotesGrid = document.getElementById("quotesGrid");
+      const tagCloud = document.getElementById("tagCloud");
+      const searchInput = document.getElementById("searchInput");
+      const counterDisplay = document.getElementById("counterDisplay");
+      const activeFilterSummary = document.getElementById("activeFilterSummary");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const protocolNotice = document.getElementById("protocolNotice");
+
+      function toRoman(num) {
+        const lookup = [
+          ["M", 1000], ["CM", 900], ["D", 500], ["CD", 400],
+          ["C", 100], ["XC", 90], ["L", 50], ["XL", 40],
+          ["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]
+        ];
+        let res = "";
+        for (const [roman, val] of lookup) {
+          while (num >= val) {
+            res += roman;
+            num -= val;
+          }
+        }
+        return res;
+      }
+
+      async function loadQuotesData() {
+        try {
+          if (window.location.protocol === "file:") {
+            throw new Error("Local file protocol detected");
+          }
+          const response = await fetch("warren_buffett_zitate.json", { cache: "no-cache" });
+          if (!response.ok) {
+            throw new Error("HTTP-Fehler: " + response.status);
+          }
+          const data = await response.json();
+          return data.quotes || [];
+        } catch (err) {
+          if (window.location.protocol === "file:") {
+            protocolNotice.style.display = "block";
+          }
+          const fallbackEl = document.getElementById("fallback-json");
+          const fallbackData = JSON.parse(fallbackEl.textContent);
+          return fallbackData.quotes || [];
+        }
+      }
+
+      function buildTagCloud() {
+        const counts = new Map();
+        allQuotes.forEach((q) => {
+          (q.categories || []).forEach((cat) => {
+            counts.set(cat, (counts.get(cat) || 0) + 1);
+          });
+        });
+
+        const sortedTags = Array.from(counts.entries()).sort((a, b) => {
+          if (b[1] !== a[1]) return b[1] - a[1];
+          return a[0].localeCompare(b[0], "de");
+        });
+
+        tagCloud.innerHTML = "";
+        sortedTags.forEach(([tag, count]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tag-pill" + (selectedTags.has(tag) ? " active" : "");
+          btn.dataset.tag = tag;
+          btn.innerHTML = `<span>${escapeHtml(tag)}</span><span class="tag-count">(${count})</span>`;
+          btn.addEventListener("click", () => toggleTag(tag));
+          tagCloud.appendChild(btn);
+        });
+      }
+
+      function toggleTag(tag) {
+        if (selectedTags.has(tag)) {
+          selectedTags.delete(tag);
+        } else {
+          selectedTags.add(tag);
+        }
+        updateTagStyles();
+        renderQuotes();
+      }
+
+      function updateTagStyles() {
+        const pills = tagCloud.querySelectorAll(".tag-pill");
+        pills.forEach((pill) => {
+          if (selectedTags.has(pill.dataset.tag)) {
+            pill.classList.add("active");
+          } else {
+            pill.classList.remove("active");
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function renderQuotes() {
+        const query = searchQuery.trim().toLowerCase();
+
+        const filtered = allQuotes.filter((item) => {
+          const matchesTags =
+            selectedTags.size === 0 ||
+            Array.from(selectedTags).every((t) => (item.categories || []).includes(t));
+
+          if (!matchesTags) return false;
+
+          if (!query) return true;
+
+          const haystack = [
+            item.quote_de,
+            item.quote_en,
+            item.source,
+            item.date,
+            ...(item.categories || [])
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return haystack.includes(query);
+        });
+
+        counterDisplay.textContent = `${filtered.length} von ${allQuotes.length} Maximen angezeigt`;
+
+        if (selectedTags.size === 0 && !query) {
+          activeFilterSummary.textContent = "Angezeigt: Gesamtwerk";
+        } else {
+          const parts = [];
+          if (selectedTags.size > 0) {
+            parts.push("Tags: " + Array.from(selectedTags).join(" + "));
+          }
+          if (query) {
+            parts.push(`Suche: „${searchQuery.trim()}“`);
+          }
+          activeFilterSummary.textContent = parts.join("  |  ");
+        }
+
+        if (filtered.length === 0) {
+          quotesGrid.innerHTML = `
+            <div class="empty-state">
+              Keine Zitate für diese Kombination aus Kategorien und Suchbegriff gefunden.<br />
+              Setzen Sie einzelne Tags zurück, um das Archiv wieder zu öffnen.
+            </div>
+          `;
+          return;
+        }
+
+        quotesGrid.innerHTML = filtered
+          .map((item) => {
+            const tagsHtml = (item.categories || [])
+              .map(
+                (cat) =>
+                  `<span class="card-tag" data-card-tag="${escapeHtml(cat)}"># ${escapeHtml(cat)}</span>`
+              )
+              .join("");
+
+            return `
+              <article class="quote-monolith">
+                <div>
+                  <div class="quote-roman-numeral">
+                    <span>Maxime ${toRoman(item.id)}</span>
+                    <span>#${String(item.id).padStart(2, "0")}</span>
+                  </div>
+                  <div class="quote-body">
+                    <p class="quote-de">„${escapeHtml(item.quote_de)}“</p>
+                    <p class="quote-en">“${escapeHtml(item.quote_en)}”</p>
+                  </div>
+                </div>
+                <div class="quote-meta">
+                  <div class="meta-row">
+                    <span class="meta-label">Quelle:</span>
+                    <span>${escapeHtml(item.source)}</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-label">Datum:</span>
+                    <span>${escapeHtml(item.date)}</span>
+                  </div>
+                  <div class="card-tags">${tagsHtml}</div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        quotesGrid.querySelectorAll(".card-tag").forEach((el) => {
+          el.addEventListener("click", () => {
+            const tag = el.dataset.cardTag;
+            if (!selectedTags.has(tag)) {
+              selectedTags.add(tag);
+              updateTagStyles();
+              renderQuotes();
+            }
+          });
+        });
+      }
+
+      // Sprachumschaltung
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.body.className = "mode-" + btn.dataset.lang;
+        });
+      });
+
+      // Live-Suche
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderQuotes();
+      });
+
+      // Filter zurücksetzen
+      resetFiltersBtn.addEventListener("click", () => {
+        selectedTags.clear();
+        searchQuery = "";
+        searchInput.value = "";
+        updateTagStyles();
+        renderQuotes();
+      });
+
+      // Initialisierung
+      loadQuotesData().then((quotes) => {
+        allQuotes = quotes;
+        buildTagCloud();
+        renderQuotes();
+      });
+    })();
+  </script>
+</body>
+</html>
