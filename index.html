@@ -253,6 +253,27 @@
       color: var(--text-muted);
     }
 
+    /* Burger-Leiste & Kategorien-Toggle */
+    .burger-bar { display: none; }
+
+    .tag-toggle {
+      background: none;
+      border: none;
+      color: var(--gold-primary);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+    }
+
+    .tag-toggle .chev { display: inline-block; transition: transform 0.25s; }
+    .tag-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .tag-cloud[hidden] { display: none; }
+
     /* Zitate-Galerie */
     .quotes-grid {
       display: grid;
@@ -260,10 +281,86 @@
       gap: 2rem;
     }
 
-    @media (max-width: 480px) {
-      .quotes-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 700px) {
+      .temple-frame { padding: 0 0.9rem 3rem; }
+
+      header.hero { padding: 2rem 0.5rem 1.8rem; margin-bottom: 1.2rem; }
+      header.hero::before { font-size: 0.62rem; letter-spacing: 0.18em; margin-bottom: 1rem; }
+      h1.monument-title { letter-spacing: 0.06em; }
+      p.hero-subtitle { font-size: 0.98rem; margin-bottom: 1rem; }
+      .ornament-divider { margin: 0.8rem auto 0; }
+      .ornament-divider span.line { width: 70px; }
+
+      /* Burger-Leiste, bleibt oben haften */
+      .burger-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 -0.9rem 1rem;
+        padding: 0.6rem 0.9rem;
+        background: rgba(9, 10, 15, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-gold);
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        color: var(--text-muted);
       }
+
+      .burger-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        background: transparent;
+        border: 1px solid var(--border-gold);
+        color: var(--gold-light);
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.55rem 0.85rem;
+        cursor: pointer;
+      }
+
+      .burger-icon, .burger-icon::before, .burger-icon::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--gold-primary);
+        position: relative;
+        transition: transform 0.25s, background 0.25s;
+      }
+      .burger-icon::before, .burger-icon::after { content: ""; position: absolute; left: 0; }
+      .burger-icon::before { top: -6px; }
+      .burger-icon::after { top: 6px; }
+      .burger-btn[aria-expanded="true"] .burger-icon { background: transparent; }
+      .burger-btn[aria-expanded="true"] .burger-icon::before { top: 0; transform: rotate(45deg); }
+      .burger-btn[aria-expanded="true"] .burger-icon::after { top: 0; transform: rotate(-45deg); }
+
+      .control-altar {
+        display: none;
+        padding: 1.1rem 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .control-altar.open { display: block; }
+
+      .search-and-lang-bar { flex-direction: column; align-items: stretch; margin-bottom: 1rem; padding-bottom: 1rem; }
+      .search-box { flex-basis: auto; }
+      .search-box input { font-size: 16px; } /* verhindert iOS-Zoom */
+      .lang-toggle-group { display: grid; grid-template-columns: 1fr; }
+      .btn-solemn { padding: 0.75rem 1rem; }
+      .tag-pill { padding: 0.55rem 0.9rem; }
+
+      .quotes-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+      article.quote-monolith { padding: 2rem 1.3rem 1.4rem; }
+      article.quote-monolith:hover { transform: none; }
+      .quote-de { font-size: 1.12rem; }
+      body.mode-en .quote-en { font-size: 1.14rem; }
+      footer.temple-footer { margin-top: 3rem; }
     }
 
     article.quote-monolith {
@@ -334,6 +431,32 @@
     /* Sprach-Filter-Modi */
     body.mode-de .quote-en { display: none; }
     body.mode-en .quote-de { display: none; }
+
+    /* Übersetzung pro Karte ausklappen (nur im Original-Modus) */
+    body.mode-en .quote-body { display: flex; flex-direction: column; align-items: flex-start; }
+    body.mode-en .quote-en { order: -2; }
+    body.mode-en .de-toggle { order: -1; }
+    .de-toggle { display: none; }
+    body.mode-en .de-toggle {
+      display: inline-block;
+      background: none;
+      border: none;
+      color: var(--gold-primary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.6rem 0;
+      margin-top: 0.4rem;
+      cursor: pointer;
+    }
+    body.mode-en article.show-de .quote-de {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--gold-dark);
+      padding-left: 0.95rem;
+      margin: 0.2rem 0 0;
+    }
     body.mode-en .quote-en {
       font-size: 1.24rem;
       font-style: normal;
@@ -426,7 +549,7 @@
     }
   </style>
 </head>
-<body class="mode-both">
+<body class="mode-en">
   <div class="temple-frame">
     <div id="protocolNotice" class="protocol-notice">
       Hinweis: Sie betrachten diese Datei lokal ohne Webserver (<code>file://</code>). Es wird automatisch der eingebettete Sicherungsbestand geladen. Auf jedem Standard-Webserver (HTTP/HTTPS) wird direkt die externe <code>warren_buffett_zitate.json</code> eingelesen.
@@ -444,7 +567,15 @@
       </div>
     </header>
 
-    <section class="control-altar" aria-label="Filter und Suche">
+    <div class="burger-bar">
+      <button type="button" id="burgerBtn" class="burger-btn" aria-expanded="false" aria-controls="controlAltar">
+        <span class="burger-icon" aria-hidden="true"></span>
+        <span>Filter</span>
+      </button>
+      <span id="burgerSummary"></span>
+    </div>
+
+    <section class="control-altar" id="controlAltar" aria-label="Filter und Suche">
       <div class="search-and-lang-bar">
         <div class="search-box">
           <input
@@ -456,14 +587,16 @@
         </div>
 
         <div class="lang-toggle-group" role="group" aria-label="Sprachauswahl">
-          <button type="button" class="btn-solemn active" data-lang="both">Zweisprachig</button>
+          <button type="button" class="btn-solemn" data-lang="both">Zweisprachig</button>
           <button type="button" class="btn-solemn" data-lang="de">Nur Deutsch</button>
-          <button type="button" class="btn-solemn" data-lang="en">Nur Original (EN)</button>
+          <button type="button" class="btn-solemn active" data-lang="en">Nur Original (EN)</button>
         </div>
       </div>
 
       <div class="tag-section-label">
-        <span>Kategorien auswählen (Mehrfachauswahl möglich)</span>
+        <button type="button" id="tagToggle" class="tag-toggle" aria-expanded="true" aria-controls="tagCloud">
+          <span>Kategorien (Mehrfachauswahl möglich)</span><span class="chev" aria-hidden="true">▾</span>
+        </button>
         <button type="button" id="resetFiltersBtn" class="btn-solemn" style="padding: 0.35rem 0.8rem; font-size: 0.7rem;">
           Alle Filter zurücksetzen
         </button>
@@ -916,6 +1049,9 @@
         });
 
         counterDisplay.textContent = `${filtered.length} von ${allQuotes.length} Maximen angezeigt`;
+        const activeCount = selectedTags.size + (query ? 1 : 0);
+        document.getElementById("burgerSummary").textContent =
+          `${filtered.length} Zitate` + (activeCount ? ` · ${activeCount} Filter aktiv` : "");
 
         if (selectedTags.size === 0 && !query) {
           activeFilterSummary.textContent = "Angezeigt: Gesamtwerk";
@@ -950,7 +1086,7 @@
               .join("");
 
             return `
-              <article class="quote-monolith">
+              <article class="quote-monolith${openTranslations.has(item.id) ? " show-de" : ""}">
                 <div>
                   <div class="quote-roman-numeral">
                     <span>Maxime ${toRoman(item.id)}</span>
@@ -959,6 +1095,7 @@
                   <div class="quote-body">
                     <p class="quote-de">„${escapeHtml(item.quote_de)}“</p>
                     <p class="quote-en">“${escapeHtml(item.quote_en)}”</p>
+                    <button type="button" class="de-toggle" data-id="${Number(item.id)}" aria-expanded="${openTranslations.has(item.id)}">${translationLabel(openTranslations.has(item.id))}</button>
                   </div>
                 </div>
                 <div class="quote-meta">
@@ -990,13 +1127,56 @@
       }
 
       // Sprachumschaltung
+      function setLang(lang) {
+        document.querySelectorAll("[data-lang]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.lang === lang)
+        );
+        document.body.className = "mode-" + lang;
+      }
       document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          document.body.className = "mode-" + btn.dataset.lang;
-        });
+        btn.addEventListener("click", () => setLang(btn.dataset.lang));
       });
+
+      // Übersetzung einzelner Karten ein-/ausklappen
+      const openTranslations = new Set();
+      quotesGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".de-toggle");
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const open = !openTranslations.has(id);
+        open ? openTranslations.add(id) : openTranslations.delete(id);
+        btn.closest("article").classList.toggle("show-de", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = translationLabel(open);
+      });
+
+      function translationLabel(open) {
+        return open ? "▴ Übersetzung ausblenden" : "▾ Deutsche Übersetzung";
+      }
+
+      // Mobile: Burger-Menü, Kategorien eingeklappt
+      const mobileMq = window.matchMedia("(max-width: 700px)");
+      const burgerBtn = document.getElementById("burgerBtn");
+      const burgerSummary = document.getElementById("burgerSummary");
+      const controlAltar = document.getElementById("controlAltar");
+      const tagToggle = document.getElementById("tagToggle");
+
+      function setTagsOpen(open) {
+        tagToggle.setAttribute("aria-expanded", String(open));
+        tagCloud.hidden = !open;
+      }
+      tagToggle.addEventListener("click", () =>
+        setTagsOpen(tagToggle.getAttribute("aria-expanded") !== "true")
+      );
+      burgerBtn.addEventListener("click", () => {
+        const open = !controlAltar.classList.contains("open");
+        controlAltar.classList.toggle("open", open);
+        burgerBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      if (mobileMq.matches) {
+        setTagsOpen(false);
+      }
 
       // Live-Suche
       searchInput.addEventListener("input", (e) => {
